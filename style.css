@@ -1,0 +1,266 @@
+/* Base Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px; /* Limite máximo para telas grandes */
+}
+
+h1 {
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    color: #343a40;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Painel de controle de datas - Desktop/Tablet */
+.control-panel .input-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.control-panel input[type="date"] {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.input-group label {
+    font-weight: bold;
+    color: #495057;
+}
+
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.divider {
+    border-top: 1px dashed #ced4da;
+    margin: 20px 0;
+}
+
+.highlight-result {
+    font-size: 1.1em;
+    color: #007bff;
+}
+
+/* Botoes */
+.btn-success {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    /* Faz o botão não encolher muito em telas pequenas */
+    flex-shrink: 0; 
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+}
+
+.btn-add {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Alerta de Caixa */
+.alerta {
+    font-weight: bold;
+    color: #dc3545; 
+}
+
+.alerta.positivo {
+    color: #28a745; 
+}
+
+.status-message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Entradas Dinâmicas (Pagamentos) */
+.entrada-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.entrada-item input[type="text"] {
+    flex: 2;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.entrada-item input[type="number"] {
+    flex: 1;
+}
+
+.btn-remove {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0; /* Impede que o botão "X" encolha */
+}
+
+.pagamento-total {
+    margin-top: 15px;
+    font-size: 1.2em;
+    text-align: right;
+    color: #28a745;
+}
+
+/* Histórico */
+#listaHistorico {
+    list-style: none;
+    padding: 0;
+}
+
+#listaHistorico li {
+    padding: 10px;
+    border-bottom: 1px dashed #e9ecef;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+#listaHistorico li:hover {
+    background-color: #f8f9fa;
+}
+
+.comissao-entregador {
+    flex: 2;
+    text-align: right;
+    font-size: 1.1em;
+    color: #6f42c1; 
+}
+
+.entregador-input {
+    display: flex;
+    align-items: center;
+}
+
+.entregador-input label {
+    flex: 1;
+}
+
+.entregador-input input {
+    flex: 1;
+    margin-right: 15px;
+}
+
+/* ---------------------------------- */
+/* RESPONSIVIDADE PARA CELULARES */
+/* ---------------------------------- */
+@media screen and (max-width: 600px) {
+    
+    body {
+        padding: 10px; /* Diminui o padding geral */
+    }
+
+    .card {
+        padding: 15px; /* Diminui o padding dos cards */
+    }
+
+    /* Ajuste para o painel de controle (Data e Botão) */
+    .control-panel .input-group {
+        flex-direction: column; /* Empilha a data e o botão verticalmente */
+        gap: 10px;
+        align-items: stretch; /* Estica os elementos para ocupar a largura total */
+    }
+    
+    .control-panel input[type="date"], .btn-success {
+        width: 100%;
+    }
+    
+    /* Ajuste para as Entradas Dinâmicas */
+    .entrada-item {
+        flex-wrap: wrap; /* Permite a quebra de linha nos itens de pagamento */
+        gap: 5px;
+    }
+
+    .entrada-item input[type="text"], 
+    .entrada-item input[type="number"] {
+        width: 100%; /* Ocupa a largura total para melhor preenchimento */
+        box-sizing: border-box;
+    }
+    
+    /* O botão de remover ("X") fica no final, ocupando menos espaço */
+    .btn-remove {
+        order: 3; /* Move para o final do item */
+        width: 100%; /* Ocupa a largura total abaixo do campo de valor */
+    }
+    
+    .entrada-item input[type="text"] {
+        order: 1; 
+    }
+    
+    .entrada-item input[type="number"] {
+        order: 2;
+    }
+    
+    /* Ajuste para os Inputs de Entregadores (Comissão) */
+    .entregador-input {
+        flex-wrap: wrap;
+    }
+
+    .entregador-input label {
+        width: 100%; /* Rótulo na linha de cima */
+        margin-bottom: 5px;
+    }
+    
+    .entregador-input input {
+        flex: 1;
+        margin-right: 10px;
+    }
+    
+    .comissao-entregador {
+        flex: 1;
+        text-align: left; /* Alinha o resultado da comissão na mesma linha do input */
+        padding-left: 10px;
+        font-size: 1em;
+    }
+}
